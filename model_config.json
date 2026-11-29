@@ -1,0 +1,52 @@
+{
+  "params": {
+    "C": 0.3,
+    "penalty": "l2",
+    "class_weight": "balanced"
+  },
+  "baseline_rate": 0.6201,
+  "test_metrics": {
+    "Accuracy": 0.7209,
+    "Precision": 0.8156,
+    "Recall": 0.7143,
+    "F1": 0.7616,
+    "Recall (class 0)": 0.732,
+    "ROC-AUC": 0.8019
+  },
+  "train_auc": 0.7842,
+  "cleaning_log": {
+    "raw_rows": 1340,
+    "exact_duplicates_removed": 12,
+    "conflicting_label_rows_removed": 40,
+    "missing_3p_pct_imputed": 10,
+    "clean_rows": 1288
+  },
+  "tiers_test": {
+    "High confidence": {
+      "players": 59,
+      "rate": 0.8814
+    },
+    "Monitor": {
+      "players": 82,
+      "rate": 0.7683
+    },
+    "At risk": {
+      "players": 117,
+      "rate": 0.3932
+    }
+  },
+  "tiers_oof": {
+    "High confidence": {
+      "players": 235,
+      "rate": 0.9106
+    },
+    "Monitor": {
+      "players": 298,
+      "rate": 0.7181
+    },
+    "At risk": {
+      "players": 497,
+      "rate": 0.4326
+    }
+  }
+}
