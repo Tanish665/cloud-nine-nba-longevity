@@ -20,10 +20,13 @@ career longevity, so front offices can decide who earns a second contract and lo
 app.py                                  Streamlit app (scout a rookie, model performance, data explorer, batch scoring)
 model_utils.py                          Shared cleaning, feature engineering and model code (used by notebook + app)
 model_config.json                       Tuned hyperparameters + headline results written by the notebook
+tree_model_config.json                  Selected Decision Tree / Random Forest settings and CV scores (section 5.1b)
 NBA_Rookie_Longevity_CloudNine.ipynb    Full CRISP-DM analysis with all outputs
 NBA_Rookie_Longevity_CloudNine.html     Same notebook exported to HTML
 data/nba_logreg.csv                     Original dataset
 figures/                                All charts and metric tables used in the presentation
+figures/tree_oof_predictions.csv        Out-of-fold P(5+ yrs) for every training player (row_id, fold, tree + forest)
+figures/tree_fold_scores.csv            Per-fold ROC-AUC, recall (< 5 yrs), precision and recall (5+ yrs) for the tree models
 requirements.txt                        Pinned dependencies
 .streamlit/config.toml                  App theme
 ```
@@ -40,6 +43,8 @@ jupyter notebook NBA_Rookie_Longevity_CloudNine.ipynb   # the analysis
 2. **Data understanding:** 62/38 class balance; missing 3P% only when 3PA = 0; 12 exact duplicates; 20 stat lines with contradictory labels (merged same-name players); right-censored recent players; heavy multicollinearity among volume stats.
 3. **Data preparation:** de-duplication, removal of contradictory labels, 3P% → 0 when no attempts, drop 4 redundant columns, 6 engineered features (total minutes, true-shooting %, per-36 points/rebounds, assist-to-turnover, steals + blocks), stratified 80/20 split, scaling inside a pipeline.
 4. **Modeling:** majority baseline, Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, SVM; training-set vs 5-fold CV comparison exposes overfitting in tree models.
+   Tree models in depth (§5.1b): pruning the Decision Tree (depth 4, min leaf 60) lifts CV AUC 0.598 → 0.724; the Random Forest adds +0.030 in all 5 folds,
+   extra trees stop helping after ~200, and neither beats Logistic Regression. The tree's first split, total season minutes ≈ 1,500, is the same in every fold.
 5. **Evaluation:** GridSearchCV for LR / RF / GB and a soft-voting ensemble; tuned LR wins on test ROC-AUC, precision (5+ yrs) and recall (< 5 yrs); probabilities converted into three decision tiers.
 6. **Deployment:** this Streamlit app, plus ethical considerations, risks and mitigations in the presentation.
 

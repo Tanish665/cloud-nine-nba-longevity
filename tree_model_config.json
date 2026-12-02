@@ -1,0 +1,26 @@
+{
+  "decision_tree": {
+    "params": {
+      "class_weight": "balanced",
+      "max_depth": 4,
+      "min_samples_leaf": 60
+    },
+    "cv_auc": 0.7237,
+    "cv_auc_std": 0.0355,
+    "train_auc": 0.7831
+  },
+  "random_forest": {
+    "params": {
+      "class_weight": null,
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "n_estimators": 400,
+      "max_features": "sqrt"
+    },
+    "cv_auc": 0.7538,
+    "cv_auc_std": 0.0202,
+    "train_auc": 0.9085
+  },
+  "forest_minus_tree_cv_auc": 0.0301,
+  "folds": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42) on X_train"
+}
