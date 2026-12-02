@@ -7809,12 +7809,66 @@ This notebook follows <strong>CRISP-DM</strong>: Business Understanding → Data
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=779a20ad">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b479cf42">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Running in Google Colab?</strong> The next cell downloads <code>model_utils.py</code> and the dataset from our GitHub repo if they aren't already next to this notebook. Inside the repo folder it does nothing.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bf86325c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Setup: fetch model_utils.py and the dataset from our GitHub repo if they are missing</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.request</span>
+<span class="n">REPO</span> <span class="o">=</span> <span class="s2">"https://raw.githubusercontent.com/Tanish665/cloud-nine-nba-longevity/main/"</span>
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"model_utils.py"</span><span class="p">,</span> <span class="s2">"data/nba_logreg.csv"</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+        <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"."</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">REPO</span> <span class="o">+</span> <span class="n">f</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Downloaded"</span><span class="p">,</span> <span class="n">f</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Setup complete: model_utils.py and data/nba_logreg.csv are available."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Downloaded model_utils.py
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Downloaded data/nba_logreg.csv
+Setup complete: model_utils.py and data/nba_logreg.csv are available.
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=779a20ad">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">warnings</span>
@@ -7896,7 +7950,7 @@ This notebook follows <strong>CRISP-DM</strong>: Business Understanding → Data
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">raw</span> <span class="o">=</span> <span class="n">mu</span><span class="o">.</span><span class="n">load_raw</span><span class="p">(</span><span class="s2">"data/nba_logreg.csv"</span><span class="p">)</span>
@@ -7919,7 +7973,7 @@ This notebook follows <strong>CRISP-DM</strong>: Business Understanding → Data
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8096,7 +8150,7 @@ This notebook follows <strong>CRISP-DM</strong>: Business Understanding → Data
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">dtypes</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"dtype"</span><span class="p">:</span> <span class="n">raw</span><span class="o">.</span><span class="n">dtypes</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span> <span class="s2">"missing"</span><span class="p">:</span> <span class="n">raw</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
@@ -8112,7 +8166,7 @@ This notebook follows <strong>CRISP-DM</strong>: Business Understanding → Data
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8241,7 +8295,7 @@ This notebook follows <strong>CRISP-DM</strong>: Business Understanding → Data
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">raw</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">T</span><span class="p">[[</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">,</span> <span class="s2">"50%"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">]]</span>
@@ -8255,7 +8309,7 @@ This notebook follows <strong>CRISP-DM</strong>: Business Understanding → Data
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[5]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8466,7 +8520,7 @@ This notebook follows <strong>CRISP-DM</strong>: Business Understanding → Data
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">counts</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">mu</span><span class="o">.</span><span class="n">TARGET</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
@@ -8539,7 +8593,7 @@ TARGET_5Yrs
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">feats</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">raw</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Name"</span><span class="p">,</span> <span class="n">mu</span><span class="o">.</span><span class="n">TARGET</span><span class="p">]]</span>
@@ -8578,7 +8632,7 @@ Players with identical stat lines but CONTRADICTORY labels: 20
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Right-censoring check: recent rookies (2013-2016 draft classes) had not played 5 seasons</span>
@@ -8596,7 +8650,7 @@ Players with identical stat lines but CONTRADICTORY labels: 20
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8692,7 +8746,7 @@ Players with identical stat lines but CONTRADICTORY labels: 20
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Outlier check (1.5 x IQR rule) on the per-game stats</span>
@@ -8724,7 +8778,7 @@ Small-sample extremes: 3P% = 100 -&gt; 4 rows;  FT% = 0 -&gt; 1 row(s)
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8804,7 +8858,7 @@ Small-sample extremes: 3P% = 100 -&gt; 4 rows;  FT% = 0 -&gt; 1 row(s)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">corr_t</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">feats</span> <span class="o">+</span> <span class="p">[</span><span class="n">mu</span><span class="o">.</span><span class="n">TARGET</span><span class="p">]]</span><span class="o">.</span><span class="n">corr</span><span class="p">()[</span><span class="n">mu</span><span class="o">.</span><span class="n">TARGET</span><span class="p">]</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">mu</span><span class="o">.</span><span class="n">TARGET</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span>
@@ -8833,7 +8887,7 @@ Small-sample extremes: 3P% = 100 -&gt; 4 rows;  FT% = 0 -&gt; 1 row(s)
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[10]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8909,7 +8963,7 @@ Small-sample extremes: 3P% = 100 -&gt; 4 rows;  FT% = 0 -&gt; 1 row(s)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">show</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"GP"</span><span class="p">,</span> <span class="s2">"Games played"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"MIN"</span><span class="p">,</span> <span class="s2">"Minutes per game"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"PTS"</span><span class="p">,</span> <span class="s2">"Points per game"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"FG%"</span><span class="p">,</span> <span class="s2">"Field-goal %"</span><span class="p">)]</span>
@@ -8947,7 +9001,7 @@ Small-sample extremes: 3P% = 100 -&gt; 4 rows;  FT% = 0 -&gt; 1 row(s)
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[10]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[11]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9007,7 +9061,7 @@ Small-sample extremes: 3P% = 100 -&gt; 4 rows;  FT% = 0 -&gt; 1 row(s)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cm</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="n">feats</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">()</span>
@@ -9042,7 +9096,7 @@ Small-sample extremes: 3P% = 100 -&gt; 4 rows;  FT% = 0 -&gt; 1 row(s)
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[11]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[12]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9195,7 +9249,7 @@ Small-sample extremes: 3P% = 100 -&gt; 4 rows;  FT% = 0 -&gt; 1 row(s)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">df</span><span class="p">,</span> <span class="n">log</span> <span class="o">=</span> <span class="n">mu</span><span class="o">.</span><span class="n">clean</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
@@ -9227,7 +9281,7 @@ Final modeling features (21): ['GP', 'MIN', 'PTS', 'FGA', 'FG%', '3PA', '3P%', '
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[12]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9294,7 +9348,7 @@ Final modeling features (21): ['GP', 'MIN', 'PTS', 'FGA', 'FG%', '3PA', '3P%', '
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">steps</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Raw rows"</span><span class="p">,</span> <span class="n">log</span><span class="p">[</span><span class="s2">"raw_rows"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"Exact duplicates"</span><span class="p">,</span> <span class="o">-</span><span class="n">log</span><span class="p">[</span><span class="s2">"exact_duplicates_removed"</span><span class="p">]),</span>
@@ -9334,7 +9388,7 @@ Final modeling features (21): ['GP', 'MIN', 'PTS', 'FGA', 'FG%', '3PA', '3P%', '
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">mu</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
@@ -9407,7 +9461,7 @@ We report <strong>training-set</strong> performance next to <strong>5-fold strat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cv</span> <span class="o">=</span> <span class="n">StratifiedKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
@@ -9451,7 +9505,7 @@ We report <strong>training-set</strong> performance next to <strong>5-fold strat
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[15]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[16]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9547,7 +9601,7 @@ We report <strong>training-set</strong> performance next to <strong>5-fold strat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cv_tbl</span> <span class="o">=</span> <span class="n">cv_df</span><span class="p">[[</span><span class="sa">f</span><span class="s2">"cv_</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">scoring</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"overfit_gap_auc"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
@@ -9570,7 +9624,7 @@ We report <strong>training-set</strong> performance next to <strong>5-fold strat
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[16]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[17]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9674,7 +9728,7 @@ We report <strong>training-set</strong> performance next to <strong>5-fold strat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">plot_df</span> <span class="o">=</span> <span class="n">cv_df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"Baseline (majority)"</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"cv_roc_auc"</span><span class="p">)</span>
@@ -9739,7 +9793,7 @@ We report <strong>training-set</strong> performance next to <strong>5-fold strat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">grids</span> <span class="o">=</span> <span class="p">{</span>
@@ -9774,7 +9828,7 @@ We report <strong>training-set</strong> performance next to <strong>5-fold strat
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[18]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[19]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9846,7 +9900,7 @@ We report <strong>training-set</strong> performance next to <strong>5-fold strat
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">ensemble</span> <span class="o">=</span> <span class="n">VotingClassifier</span><span class="p">([(</span><span class="n">n</span><span class="p">,</span> <span class="n">tuned</span><span class="p">[</span><span class="n">n</span><span class="p">])</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">tuned</span><span class="p">],</span> <span class="n">voting</span><span class="o">=</span><span class="s2">"soft"</span><span class="p">)</span>
@@ -9878,20 +9932,18 @@ We report <strong>training-set</strong> performance next to <strong>5-fold strat
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5.1b-Tree-models-in-depth:-tuned-Decision-Tree-vs-Random-Forest">5.1b Tree models in depth: tuned Decision Tree vs Random Forest<a class="anchor-link" href="#5.1b-Tree-models-in-depth:-tuned-Decision-Tree-vs-Random-Forest">¶</a></h3>
-<p>§4 showed the unpruned Decision Tree memorizing the training set (train AUC 1.00 → CV 0.60), and §5.1 tuned only the forest. Here we tune <strong>both</strong> tree models properly and ask whether the extra complexity of a forest pays off.</p>
+<h3 id="5.1b-Tree-models-in-depth:-tuned-Decision-Tree-vs-Random-Forest">5.1b Tree models in depth: tuned Decision Tree vs Random Forest<a class="anchor-link" href="#5.1b-Tree-models-in-depth:-tuned-Decision-Tree-vs-Random-Forest">¶</a></h3><p>§4 showed the unpruned Decision Tree memorizing the training set (train AUC 1.00 → CV 0.60), and §5.1 tuned only the forest. Here we tune <strong>both</strong> tree models properly and ask whether the extra complexity of a forest pays off.</p>
 <p><strong>Same rules as the Logistic Regression, so results are directly comparable:</strong> the same 21 features (<code>mu.MODEL_FEATURES</code>), the same 5 stratified folds (<code>cv</code>, seed 42) and the same selection metric (ROC-AUC). Trees split on raw values, so they need no scaling and there is no learned preprocessing that could leak across folds. Alongside ROC-AUC we track the three threshold metrics (at 0.5) the front office cares about: <strong>recall on &lt; 5 yrs</strong>, <strong>precision on 5+ yrs</strong> and <strong>recall on 5+ yrs</strong>.</p>
 <p>Everything in this subsection uses the <strong>training set only</strong>; the test set is touched once, in §5.2.</p>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=034dc5e5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=034dc5e5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_val_predict</span><span class="p">,</span> <span class="n">cross_val_score</span>
@@ -9937,7 +9989,7 @@ Train-CV gap  unpruned 0.402 -&gt; tuned 0.059
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[20]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9954,86 +10006,85 @@ Train-CV gap  unpruned 0.402 -&gt; tuned 0.059
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>max_depth</th>
-      <th>min_samples_leaf</th>
-      <th>class_weight</th>
-      <th>Train AUC</th>
-      <th>CV AUC</th>
-      <th>CV AUC std</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>4</td>
-      <td>60</td>
-      <td>balanced</td>
-      <td>0.783</td>
-      <td>0.724</td>
-      <td>0.036</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>4</td>
-      <td>40</td>
-      <td>balanced</td>
-      <td>0.793</td>
-      <td>0.722</td>
-      <td>0.027</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>6</td>
-      <td>60</td>
-      <td>balanced</td>
-      <td>0.786</td>
-      <td>0.721</td>
-      <td>0.038</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>8</td>
-      <td>60</td>
-      <td>balanced</td>
-      <td>0.786</td>
-      <td>0.721</td>
-      <td>0.038</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>NaN</td>
-      <td>60</td>
-      <td>balanced</td>
-      <td>0.786</td>
-      <td>0.721</td>
-      <td>0.038</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>5</td>
-      <td>60</td>
-      <td>balanced</td>
-      <td>0.786</td>
-      <td>0.721</td>
-      <td>0.038</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>max_depth</th>
+<th>min_samples_leaf</th>
+<th>class_weight</th>
+<th>Train AUC</th>
+<th>CV AUC</th>
+<th>CV AUC std</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>4</td>
+<td>60</td>
+<td>balanced</td>
+<td>0.783</td>
+<td>0.724</td>
+<td>0.036</td>
+</tr>
+<tr>
+<th>1</th>
+<td>4</td>
+<td>40</td>
+<td>balanced</td>
+<td>0.793</td>
+<td>0.722</td>
+<td>0.027</td>
+</tr>
+<tr>
+<th>2</th>
+<td>6</td>
+<td>60</td>
+<td>balanced</td>
+<td>0.786</td>
+<td>0.721</td>
+<td>0.038</td>
+</tr>
+<tr>
+<th>3</th>
+<td>8</td>
+<td>60</td>
+<td>balanced</td>
+<td>0.786</td>
+<td>0.721</td>
+<td>0.038</td>
+</tr>
+<tr>
+<th>4</th>
+<td>NaN</td>
+<td>60</td>
+<td>balanced</td>
+<td>0.786</td>
+<td>0.721</td>
+<td>0.038</td>
+</tr>
+<tr>
+<th>5</th>
+<td>5</td>
+<td>60</td>
+<td>balanced</td>
+<td>0.786</td>
+<td>0.721</td>
+<td>0.038</td>
+</tr>
+</tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26f040ca">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26f040ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Random forest: focused grid over tree depth, leaf size and NUMBER OF TREES</span>
@@ -10082,7 +10133,7 @@ Best CV AUC by number of trees: {100: 0.7524, 200: 0.753, 400: 0.754}
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[22]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10099,93 +10150,92 @@ Best CV AUC by number of trees: {100: 0.7524, 200: 0.753, 400: 0.754}
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>trees</th>
-      <th>max_depth</th>
-      <th>min_samples_leaf</th>
-      <th>class_weight</th>
-      <th>Train AUC</th>
-      <th>CV AUC</th>
-      <th>CV AUC std</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>400</td>
-      <td>6</td>
-      <td>10</td>
-      <td>balanced</td>
-      <td>0.884</td>
-      <td>0.754</td>
-      <td>0.018</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>400</td>
-      <td>8</td>
-      <td>10</td>
-      <td>NaN</td>
-      <td>0.908</td>
-      <td>0.754</td>
-      <td>0.020</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>400</td>
-      <td>8</td>
-      <td>5</td>
-      <td>balanced</td>
-      <td>0.958</td>
-      <td>0.753</td>
-      <td>0.019</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>400</td>
-      <td>NaN</td>
-      <td>10</td>
-      <td>NaN</td>
-      <td>0.914</td>
-      <td>0.753</td>
-      <td>0.021</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>200</td>
-      <td>8</td>
-      <td>10</td>
-      <td>NaN</td>
-      <td>0.908</td>
-      <td>0.753</td>
-      <td>0.019</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>200</td>
-      <td>NaN</td>
-      <td>10</td>
-      <td>NaN</td>
-      <td>0.914</td>
-      <td>0.753</td>
-      <td>0.019</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>trees</th>
+<th>max_depth</th>
+<th>min_samples_leaf</th>
+<th>class_weight</th>
+<th>Train AUC</th>
+<th>CV AUC</th>
+<th>CV AUC std</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>400</td>
+<td>6</td>
+<td>10</td>
+<td>balanced</td>
+<td>0.884</td>
+<td>0.754</td>
+<td>0.018</td>
+</tr>
+<tr>
+<th>1</th>
+<td>400</td>
+<td>8</td>
+<td>10</td>
+<td>NaN</td>
+<td>0.908</td>
+<td>0.754</td>
+<td>0.020</td>
+</tr>
+<tr>
+<th>2</th>
+<td>400</td>
+<td>8</td>
+<td>5</td>
+<td>balanced</td>
+<td>0.958</td>
+<td>0.753</td>
+<td>0.019</td>
+</tr>
+<tr>
+<th>3</th>
+<td>400</td>
+<td>NaN</td>
+<td>10</td>
+<td>NaN</td>
+<td>0.914</td>
+<td>0.753</td>
+<td>0.021</td>
+</tr>
+<tr>
+<th>4</th>
+<td>200</td>
+<td>8</td>
+<td>10</td>
+<td>NaN</td>
+<td>0.908</td>
+<td>0.753</td>
+<td>0.019</td>
+</tr>
+<tr>
+<th>5</th>
+<td>200</td>
+<td>NaN</td>
+<td>10</td>
+<td>NaN</td>
+<td>0.914</td>
+<td>0.753</td>
+<td>0.019</td>
+</tr>
+</tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=291dc84e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=291dc84e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># (a) Decision-tree complexity curve, (b) forest size curve</span>
@@ -10246,7 +10296,7 @@ Best CV AUC by number of trees: {100: 0.7524, 200: 0.753, 400: 0.754}
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[22]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[23]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10263,53 +10313,52 @@ Best CV AUC by number of trees: {100: 0.7524, 200: 0.753, 400: 0.754}
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>Trees</th>
-      <th>10</th>
-      <th>25</th>
-      <th>50</th>
-      <th>100</th>
-      <th>200</th>
-      <th>400</th>
-      <th>800</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>CV AUC</th>
-      <td>0.736</td>
-      <td>0.743</td>
-      <td>0.750</td>
-      <td>0.752</td>
-      <td>0.753</td>
-      <td>0.754</td>
-      <td>0.753</td>
-    </tr>
-    <tr>
-      <th>Fold std</th>
-      <td>0.022</td>
-      <td>0.021</td>
-      <td>0.019</td>
-      <td>0.019</td>
-      <td>0.019</td>
-      <td>0.020</td>
-      <td>0.018</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>Trees</th>
+<th>10</th>
+<th>25</th>
+<th>50</th>
+<th>100</th>
+<th>200</th>
+<th>400</th>
+<th>800</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>CV AUC</th>
+<td>0.736</td>
+<td>0.743</td>
+<td>0.750</td>
+<td>0.752</td>
+<td>0.753</td>
+<td>0.754</td>
+<td>0.753</td>
+</tr>
+<tr>
+<th>Fold std</th>
+<td>0.022</td>
+<td>0.021</td>
+<td>0.019</td>
+<td>0.019</td>
+<td>0.019</td>
+<td>0.020</td>
+<td>0.018</td>
+</tr>
+</tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6da907be">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6da907be">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Fold-by-fold comparison on the SAME folds, using out-of-fold predictions</span>
@@ -10378,52 +10427,52 @@ Best CV AUC by number of trees: {100: 0.7524, 200: 0.753, 400: 0.754}
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>model</th>
-      <th>Decision Tree (tuned)</th>
-      <th>Random Forest (tuned)</th>
-      <th>Logistic Regression (tuned, reference)</th>
-    </tr>
-    <tr>
-      <th>fold</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>1</th>
-      <td>0.756</td>
-      <td>0.764</td>
-      <td>0.769</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>0.715</td>
-      <td>0.745</td>
-      <td>0.771</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>0.679</td>
-      <td>0.737</td>
-      <td>0.750</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>0.695</td>
-      <td>0.734</td>
-      <td>0.756</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>0.773</td>
-      <td>0.788</td>
-      <td>0.789</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>model</th>
+<th>Decision Tree (tuned)</th>
+<th>Random Forest (tuned)</th>
+<th>Logistic Regression (tuned, reference)</th>
+</tr>
+<tr>
+<th>fold</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>1</th>
+<td>0.756</td>
+<td>0.764</td>
+<td>0.769</td>
+</tr>
+<tr>
+<th>2</th>
+<td>0.715</td>
+<td>0.745</td>
+<td>0.771</td>
+</tr>
+<tr>
+<th>3</th>
+<td>0.679</td>
+<td>0.737</td>
+<td>0.750</td>
+</tr>
+<tr>
+<th>4</th>
+<td>0.695</td>
+<td>0.734</td>
+<td>0.756</td>
+</tr>
+<tr>
+<th>5</th>
+<td>0.773</td>
+<td>0.788</td>
+<td>0.789</td>
+</tr>
+</tbody>
 </table>
 </div>
 </div>
@@ -10437,7 +10486,7 @@ Forest minus Logistic Regression: mean -0.013 AUC, forest wins 0 of 5 folds
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[23]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[24]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10454,78 +10503,77 @@ Forest minus Logistic Regression: mean -0.013 AUC, forest wins 0 of 5 folds
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>roc_auc mean</th>
-      <th>roc_auc std</th>
-      <th>recall_lt5 mean</th>
-      <th>recall_lt5 std</th>
-      <th>precision_5plus mean</th>
-      <th>precision_5plus std</th>
-      <th>recall_5plus mean</th>
-      <th>recall_5plus std</th>
-    </tr>
-    <tr>
-      <th>model</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>Decision Tree (tuned)</th>
-      <td>0.724</td>
-      <td>0.040</td>
-      <td>0.708</td>
-      <td>0.058</td>
-      <td>0.779</td>
-      <td>0.021</td>
-      <td>0.618</td>
-      <td>0.081</td>
-    </tr>
-    <tr>
-      <th>Random Forest (tuned)</th>
-      <td>0.754</td>
-      <td>0.023</td>
-      <td>0.509</td>
-      <td>0.028</td>
-      <td>0.733</td>
-      <td>0.008</td>
-      <td>0.810</td>
-      <td>0.027</td>
-    </tr>
-    <tr>
-      <th>Logistic Regression (tuned, reference)</th>
-      <td>0.767</td>
-      <td>0.015</td>
-      <td>0.729</td>
-      <td>0.047</td>
-      <td>0.804</td>
-      <td>0.022</td>
-      <td>0.666</td>
-      <td>0.051</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>roc_auc mean</th>
+<th>roc_auc std</th>
+<th>recall_lt5 mean</th>
+<th>recall_lt5 std</th>
+<th>precision_5plus mean</th>
+<th>precision_5plus std</th>
+<th>recall_5plus mean</th>
+<th>recall_5plus std</th>
+</tr>
+<tr>
+<th>model</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Decision Tree (tuned)</th>
+<td>0.724</td>
+<td>0.040</td>
+<td>0.708</td>
+<td>0.058</td>
+<td>0.779</td>
+<td>0.021</td>
+<td>0.618</td>
+<td>0.081</td>
+</tr>
+<tr>
+<th>Random Forest (tuned)</th>
+<td>0.754</td>
+<td>0.023</td>
+<td>0.509</td>
+<td>0.028</td>
+<td>0.733</td>
+<td>0.008</td>
+<td>0.810</td>
+<td>0.027</td>
+</tr>
+<tr>
+<th>Logistic Regression (tuned, reference)</th>
+<td>0.767</td>
+<td>0.015</td>
+<td>0.729</td>
+<td>0.047</td>
+<td>0.804</td>
+<td>0.022</td>
+<td>0.666</td>
+<td>0.051</td>
+</tr>
+</tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=67686ffe">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=67686ffe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.5</span><span class="p">,</span> <span class="mf">4.2</span><span class="p">))</span>
@@ -10560,16 +10608,15 @@ Forest minus Logistic Regression: mean -0.013 AUC, forest wins 0 of 5 folds
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2a78658">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2a78658">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Hand-off for evaluation / threshold selection: one out-of-fold probability per training player.</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Save one out-of-fold probability per training player, plus per-fold scores, for the tree models.</span>
 <span class="c1"># row_id = row index in the cleaned data (df), so df.loc[row_id, "Name"] recovers the player; names are not predictors.</span>
 <span class="n">tree_oof</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"row_id"</span><span class="p">:</span> <span class="n">X_train</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">:</span> <span class="n">fold_id</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="s2">"y_true"</span><span class="p">:</span> <span class="n">y_train</span><span class="o">.</span><span class="n">values</span><span class="p">,</span>
                          <span class="s2">"oof_prob_decision_tree"</span><span class="p">:</span> <span class="n">oof_probs</span><span class="p">[</span><span class="s2">"Decision Tree (tuned)"</span><span class="p">],</span>
@@ -10621,7 +10668,7 @@ All GridSearchCV runs in this notebook: 236 combinations x 5 folds = 1,180 fits
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[25]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[26]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10638,71 +10685,70 @@ All GridSearchCV runs in this notebook: 236 combinations x 5 folds = 1,180 fits
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>row_id</th>
-      <th>fold</th>
-      <th>y_true</th>
-      <th>oof_prob_decision_tree</th>
-      <th>oof_prob_random_forest</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>694</td>
-      <td>5</td>
-      <td>0</td>
-      <td>0.144</td>
-      <td>0.318</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>1113</td>
-      <td>2</td>
-      <td>1</td>
-      <td>0.735</td>
-      <td>0.906</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>219</td>
-      <td>5</td>
-      <td>1</td>
-      <td>0.774</td>
-      <td>0.845</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>383</td>
-      <td>2</td>
-      <td>0</td>
-      <td>0.706</td>
-      <td>0.716</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>207</td>
-      <td>3</td>
-      <td>1</td>
-      <td>0.484</td>
-      <td>0.504</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>row_id</th>
+<th>fold</th>
+<th>y_true</th>
+<th>oof_prob_decision_tree</th>
+<th>oof_prob_random_forest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>0</th>
+<td>694</td>
+<td>5</td>
+<td>0</td>
+<td>0.144</td>
+<td>0.318</td>
+</tr>
+<tr>
+<th>1</th>
+<td>1113</td>
+<td>2</td>
+<td>1</td>
+<td>0.735</td>
+<td>0.906</td>
+</tr>
+<tr>
+<th>2</th>
+<td>219</td>
+<td>5</td>
+<td>1</td>
+<td>0.774</td>
+<td>0.845</td>
+</tr>
+<tr>
+<th>3</th>
+<td>383</td>
+<td>2</td>
+<td>0</td>
+<td>0.706</td>
+<td>0.716</td>
+</tr>
+<tr>
+<th>4</th>
+<td>207</td>
+<td>3</td>
+<td>1</td>
+<td>0.484</td>
+<td>0.504</td>
+</tr>
+</tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68afc387">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68afc387">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># What does the tuned tree actually say? Full rules, then a readable picture of the top two levels.</span>
@@ -10824,7 +10870,7 @@ Rule B: Total season minutes &lt;= 1,511 AND Offensive rebounds &lt;= 0.75: 430 
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[26]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[27]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10841,47 +10887,46 @@ Rule B: Total season minutes &lt;= 1,511 AND Offensive rebounds &lt;= 0.75: 430 
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th>Fold</th>
-      <th>1</th>
-      <th>2</th>
-      <th>3</th>
-      <th>4</th>
-      <th>5</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>Root feature</th>
-      <td>TOTAL_MIN</td>
-      <td>TOTAL_MIN</td>
-      <td>TOTAL_MIN</td>
-      <td>TOTAL_MIN</td>
-      <td>TOTAL_MIN</td>
-    </tr>
-    <tr>
-      <th>Threshold</th>
-      <td>1510.6</td>
-      <td>1597.3</td>
-      <td>1506.0</td>
-      <td>1446.5</td>
-      <td>1510.6</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th>Fold</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Root feature</th>
+<td>TOTAL_MIN</td>
+<td>TOTAL_MIN</td>
+<td>TOTAL_MIN</td>
+<td>TOTAL_MIN</td>
+<td>TOTAL_MIN</td>
+</tr>
+<tr>
+<th>Threshold</th>
+<td>1510.6</td>
+<td>1597.3</td>
+<td>1506.0</td>
+<td>1446.5</td>
+<td>1510.6</td>
+</tr>
+</tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ee14335">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ee14335">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Which stats do the tree models rely on? Permutation importance of the forest on each VALIDATION fold</span>
@@ -10925,7 +10970,7 @@ Rule B: Total season minutes &lt;= 1,511 AND Offensive rebounds &lt;= 0.75: 430 
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[27]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[28]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10942,87 +10987,87 @@ Rule B: Total season minutes &lt;= 1,511 AND Offensive rebounds &lt;= 0.75: 430 
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>RF permutation (mean)</th>
-      <th>RF permutation (fold std)</th>
-      <th>RF impurity</th>
-      <th>DT impurity</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>GP</th>
-      <td>0.022</td>
-      <td>0.005</td>
-      <td>0.131</td>
-      <td>0.091</td>
-    </tr>
-    <tr>
-      <th>TOTAL_MIN</th>
-      <td>0.020</td>
-      <td>0.007</td>
-      <td>0.129</td>
-      <td>0.579</td>
-    </tr>
-    <tr>
-      <th>OREB</th>
-      <td>0.005</td>
-      <td>0.003</td>
-      <td>0.059</td>
-      <td>0.153</td>
-    </tr>
-    <tr>
-      <th>TS%</th>
-      <td>0.003</td>
-      <td>0.005</td>
-      <td>0.061</td>
-      <td>0.074</td>
-    </tr>
-    <tr>
-      <th>FG%</th>
-      <td>0.002</td>
-      <td>0.005</td>
-      <td>0.062</td>
-      <td>0.052</td>
-    </tr>
-    <tr>
-      <th>3PA</th>
-      <td>0.001</td>
-      <td>0.003</td>
-      <td>0.022</td>
-      <td>0.000</td>
-    </tr>
-    <tr>
-      <th>REB_PER36</th>
-      <td>0.001</td>
-      <td>0.003</td>
-      <td>0.040</td>
-      <td>0.000</td>
-    </tr>
-    <tr>
-      <th>3P%</th>
-      <td>0.001</td>
-      <td>0.001</td>
-      <td>0.029</td>
-      <td>0.000</td>
-    </tr>
-    <tr>
-      <th>STL</th>
-      <td>0.001</td>
-      <td>0.001</td>
-      <td>0.016</td>
-      <td>0.000</td>
-    </tr>
-    <tr>
-      <th>FT%</th>
-      <td>0.001</td>
-      <td>0.002</td>
-      <td>0.037</td>
-      <td>0.000</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>RF permutation (mean)</th>
+<th>RF permutation (fold std)</th>
+<th>RF impurity</th>
+<th>DT impurity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>GP</th>
+<td>0.022</td>
+<td>0.005</td>
+<td>0.131</td>
+<td>0.091</td>
+</tr>
+<tr>
+<th>TOTAL_MIN</th>
+<td>0.020</td>
+<td>0.007</td>
+<td>0.129</td>
+<td>0.579</td>
+</tr>
+<tr>
+<th>OREB</th>
+<td>0.005</td>
+<td>0.003</td>
+<td>0.059</td>
+<td>0.153</td>
+</tr>
+<tr>
+<th>TS%</th>
+<td>0.003</td>
+<td>0.005</td>
+<td>0.061</td>
+<td>0.074</td>
+</tr>
+<tr>
+<th>FG%</th>
+<td>0.002</td>
+<td>0.005</td>
+<td>0.062</td>
+<td>0.052</td>
+</tr>
+<tr>
+<th>3PA</th>
+<td>0.001</td>
+<td>0.003</td>
+<td>0.022</td>
+<td>0.000</td>
+</tr>
+<tr>
+<th>REB_PER36</th>
+<td>0.001</td>
+<td>0.003</td>
+<td>0.040</td>
+<td>0.000</td>
+</tr>
+<tr>
+<th>3P%</th>
+<td>0.001</td>
+<td>0.001</td>
+<td>0.029</td>
+<td>0.000</td>
+</tr>
+<tr>
+<th>STL</th>
+<td>0.001</td>
+<td>0.001</td>
+<td>0.016</td>
+<td>0.000</td>
+</tr>
+<tr>
+<th>FT%</th>
+<td>0.001</td>
+<td>0.002</td>
+<td>0.037</td>
+<td>0.000</td>
+</tr>
+</tbody>
 </table>
 </div>
 </div>
@@ -11049,8 +11094,8 @@ Rule B: Total season minutes &lt;= 1,511 AND Offensive rebounds &lt;= 0.75: 430 
 </ul>
 <p><strong>Limits on interpreting this</strong></p>
 <ul>
-<li>These splits are <strong>associations, not causes.</strong> Coaches give minutes to rookies they already rate, so &quot;more minutes&quot; is partly a measure of the coaching staff's opinion; handing a weak rookie more minutes will not by itself extend his career.</li>
-<li><strong>Exact thresholds are not stable:</strong> the root cut moves by about 151 minutes from fold to fold, and lower splits change more. Treat 1,511 minutes as &quot;roughly 1,500,&quot; not a hard cutoff.</li>
+<li>These splits are <strong>associations, not causes.</strong> Coaches give minutes to rookies they already rate, so "more minutes" is partly a measure of the coaching staff's opinion; handing a weak rookie more minutes will not by itself extend his career.</li>
+<li><strong>Exact thresholds are not stable:</strong> the root cut moves by about 151 minutes from fold to fold, and lower splits change more. Treat 1,511 minutes as "roughly 1,500," not a hard cutoff.</li>
 <li>Offensive rebounds likely stand in for <strong>position</strong> (big men), and impurity importances are biased toward continuous stats and split credit among correlated ones (e.g. GP, MIN and total minutes). Label noise and right-censoring (§2.2) affect the trees just as they affect every model.</li>
 </ul>
 </div>
@@ -11072,7 +11117,7 @@ Rule B: Total season minutes &lt;= 1,511 AND Offensive rebounds &lt;= 0.75: 430 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">final_models</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Baseline (majority)"</span><span class="p">:</span> <span class="n">clone</span><span class="p">(</span><span class="n">models</span><span class="p">[</span><span class="s2">"Baseline (majority)"</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">),</span>
@@ -11099,7 +11144,7 @@ Rule B: Total season minutes &lt;= 1,511 AND Offensive rebounds &lt;= 0.75: 430 
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[28]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[29]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -11116,113 +11161,112 @@ Rule B: Total season minutes &lt;= 1,511 AND Offensive rebounds &lt;= 0.75: 430 
     }
 </style>
 <table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Accuracy</th>
-      <th>Precision</th>
-      <th>Recall</th>
-      <th>F1</th>
-      <th>Recall (class 0)</th>
-      <th>ROC-AUC</th>
-    </tr>
-    <tr>
-      <th>Model</th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>Logistic Regression</th>
-      <td>0.721</td>
-      <td>0.816</td>
-      <td>0.714</td>
-      <td>0.762</td>
-      <td>0.732</td>
-      <td>0.802</td>
-    </tr>
-    <tr>
-      <th>Soft-Voting Ensemble</th>
-      <td>0.764</td>
-      <td>0.798</td>
-      <td>0.832</td>
-      <td>0.815</td>
-      <td>0.649</td>
-      <td>0.794</td>
-    </tr>
-    <tr>
-      <th>Random Forest</th>
-      <td>0.733</td>
-      <td>0.767</td>
-      <td>0.820</td>
-      <td>0.793</td>
-      <td>0.588</td>
-      <td>0.786</td>
-    </tr>
-    <tr>
-      <th>Gradient Boosting</th>
-      <td>0.721</td>
-      <td>0.743</td>
-      <td>0.845</td>
-      <td>0.791</td>
-      <td>0.515</td>
-      <td>0.783</td>
-    </tr>
-    <tr>
-      <th>SVM (RBF)</th>
-      <td>0.744</td>
-      <td>0.754</td>
-      <td>0.876</td>
-      <td>0.810</td>
-      <td>0.526</td>
-      <td>0.777</td>
-    </tr>
-    <tr>
-      <th>Decision Tree (tuned)</th>
-      <td>0.717</td>
-      <td>0.793</td>
-      <td>0.739</td>
-      <td>0.765</td>
-      <td>0.680</td>
-      <td>0.759</td>
-    </tr>
-    <tr>
-      <th>Decision Tree (untuned)</th>
-      <td>0.632</td>
-      <td>0.704</td>
-      <td>0.708</td>
-      <td>0.706</td>
-      <td>0.505</td>
-      <td>0.607</td>
-    </tr>
-    <tr>
-      <th>Baseline (majority)</th>
-      <td>0.624</td>
-      <td>0.624</td>
-      <td>1.000</td>
-      <td>0.768</td>
-      <td>0.000</td>
-      <td>0.500</td>
-    </tr>
-  </tbody>
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>Accuracy</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>F1</th>
+<th>Recall (class 0)</th>
+<th>ROC-AUC</th>
+</tr>
+<tr>
+<th>Model</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>Logistic Regression</th>
+<td>0.721</td>
+<td>0.816</td>
+<td>0.714</td>
+<td>0.762</td>
+<td>0.732</td>
+<td>0.802</td>
+</tr>
+<tr>
+<th>Soft-Voting Ensemble</th>
+<td>0.764</td>
+<td>0.798</td>
+<td>0.832</td>
+<td>0.815</td>
+<td>0.649</td>
+<td>0.794</td>
+</tr>
+<tr>
+<th>Random Forest</th>
+<td>0.733</td>
+<td>0.767</td>
+<td>0.820</td>
+<td>0.793</td>
+<td>0.588</td>
+<td>0.786</td>
+</tr>
+<tr>
+<th>Gradient Boosting</th>
+<td>0.721</td>
+<td>0.743</td>
+<td>0.845</td>
+<td>0.791</td>
+<td>0.515</td>
+<td>0.783</td>
+</tr>
+<tr>
+<th>SVM (RBF)</th>
+<td>0.744</td>
+<td>0.754</td>
+<td>0.876</td>
+<td>0.810</td>
+<td>0.526</td>
+<td>0.777</td>
+</tr>
+<tr>
+<th>Decision Tree (tuned)</th>
+<td>0.717</td>
+<td>0.793</td>
+<td>0.739</td>
+<td>0.765</td>
+<td>0.680</td>
+<td>0.759</td>
+</tr>
+<tr>
+<th>Decision Tree (untuned)</th>
+<td>0.632</td>
+<td>0.704</td>
+<td>0.708</td>
+<td>0.706</td>
+<td>0.505</td>
+<td>0.607</td>
+</tr>
+<tr>
+<th>Baseline (majority)</th>
+<td>0.624</td>
+<td>0.624</td>
+<td>1.000</td>
+<td>0.768</td>
+<td>0.000</td>
+<td>0.500</td>
+</tr>
+</tbody>
 </table>
 </div>
 </div>
 </div>
 </div>
 </div>
-</div>
-<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1c04e4bc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1c04e4bc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.2</span><span class="p">,</span> <span class="mf">5.4</span><span class="p">))</span>
@@ -11286,7 +11330,7 @@ It deliberately gives up some raw accuracy to catch more risky players — the r
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">best_lr</span> <span class="o">=</span> <span class="n">tune_df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"Logistic Regression"</span><span class="p">,</span> <span class="s2">"Best params"</span><span class="p">]</span>
@@ -11334,7 +11378,7 @@ weighted avg      0.737     0.721     0.725       258
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># How certain is the test AUC? 2,000 bootstrap resamples of the 258 test players</span>
@@ -11372,7 +11416,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cmx</span> <span class="o">=</span> <span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">pred_test</span><span class="p">)</span>
@@ -11422,7 +11466,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">oof</span> <span class="o">=</span> <span class="n">cross_val_predict</span><span class="p">(</span><span class="n">mu</span><span class="o">.</span><span class="n">build_final_model</span><span class="p">(</span><span class="n">params</span><span class="p">),</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"predict_proba"</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
@@ -11577,7 +11621,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.5</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
@@ -11629,7 +11673,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">perm</span> <span class="o">=</span> <span class="n">permutation_importance</span><span class="p">(</span><span class="n">final</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_test</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"roc_auc"</span><span class="p">,</span> <span class="n">n_repeats</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
@@ -11661,7 +11705,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[35]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[36]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -11853,7 +11897,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">names</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">X_test</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Name"</span><span class="p">,</span> <span class="s2">"GP"</span><span class="p">,</span> <span class="s2">"MIN"</span><span class="p">,</span> <span class="s2">"PTS"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -11869,7 +11913,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[36]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[37]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -12011,7 +12055,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Biggest misses: confident "5+ yrs" predictions that were labelled 0 (often censored recent players)</span>
@@ -12026,7 +12070,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[37]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[38]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -12193,7 +12237,7 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [39]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">summary</span> <span class="o">=</span> <span class="p">{</span>
@@ -12287,7 +12331,8 @@ Cross-validated AUC 0.767 lies inside the interval -&gt; the test/CV gap is samp
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The Streamlit app (<code>app.py</code>) imports the same <code>model_utils.py</code>, reads <code>model_config.json</code> and rebuilds this exact pipeline, so the app's predictions and metrics match this notebook.</p>
+<p><strong>Live app:</strong> <a href="https://cloudnine-rookie-scout.streamlit.app">https://cloudnine-rookie-scout.streamlit.app</a><br/>
+<strong>Code and data:</strong> <a href="https://github.com/Tanish665/cloud-nine-nba-longevity">https://github.com/Tanish665/cloud-nine-nba-longevity</a></p>
 </div>
 </div>
 </div>
