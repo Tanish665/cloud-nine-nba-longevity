@@ -2,3 +2,4 @@ Model,CV AUC before,CV AUC after,Train AUC after,Best params,Gap after
 Logistic Regression,0.7655,0.7671,0.7859,"{'model__C': 0.3, 'model__class_weight': 'balanced', 'model__penalty': 'l2'}",0.0188
 Random Forest,0.7524,0.7538,0.9085,"{'max_depth': 8, 'max_features': 'sqrt', 'min_samples_leaf': 10}",0.1547
 Gradient Boosting,0.7329,0.7545,0.8292,"{'learning_rate': 0.03, 'max_depth': 2, 'n_estimators': 100, 'subsample': 0.8}",0.0747
+Decision Tree,0.5979,0.7237,0.7831,"{'class_weight': 'balanced', 'max_depth': 4, 'min_samples_leaf': 60}",0.0594
